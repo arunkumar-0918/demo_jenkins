@@ -2,10 +2,10 @@ pipeline {
     agent any
 
     environment {
-        AWS_REGION = "ap-south-1"
-        ECR_REPO   = "my-lambda-repo"
+        AWS_REGION = "us-east-1"
+        ECR_REPO   = "demo"
         IMAGE_TAG  = "${BUILD_NUMBER}"
-        AWS_ACCOUNT_ID = credentials('aws-account-id')
+        AWS_ACCOUNT_ID = "088594415000"
     }
 
     stages {
@@ -47,18 +47,6 @@ pipeline {
             }
         }
 
-        stage('Terraform Deploy Lambda') {
-            steps {
-                dir('terraform') {
-                    sh '''
-                    terraform init
-                    terraform apply -auto-approve \
-                      -var="aws_region=$AWS_REGION" \
-                      -var="image_uri=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG" \
-                      -var="db_env=prod"
-                    '''
-                }
-            }
-        }
+
     }
 }
